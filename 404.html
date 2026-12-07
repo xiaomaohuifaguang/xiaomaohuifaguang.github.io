@@ -6,47 +6,31 @@
     <title>页面不存在 | 小猫会发光</title>
     <meta name="description" content="小猫会发光（xiaomaohuifaguang）的 404 页面，你访问的地址不存在。">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0E1730">
+    <meta name="theme-color" content="#0A1124">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/smiley-subset.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
-    <style>
-        html, body { background: var(--midnight); }
-        body { color: var(--paper); }
-        .lost {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(14rem, 34vh);
-            gap: 2rem;
-            align-items: center;
-            min-height: 100vh;
-            min-height: 100svh;
-            padding: 2rem var(--gutter);
-        }
-        .lost-code { font-family: var(--display); font-size: clamp(5rem, 18vw, 13rem); line-height: 1; color: var(--lens); text-shadow: 0 0 0.35em rgba(143, 208, 255, 0.45); }
-        .lost h1 { margin-top: 1rem; font-size: clamp(2rem, 5vw, 3.5rem); }
-        .lost p:not(.lost-code) { margin-top: 1rem; max-width: 30em; color: var(--paper-soft); }
-        .lost-cat { position: relative; aspect-ratio: 846 / 1192; }
-        .lost-cat img { position: absolute; inset: 0; width: 100%; height: 100%; }
-        @media (max-width: 760px) {
-            .lost { grid-template-columns: minmax(0, 1fr); padding-block: 3rem 1rem; }
-            .lost-cat { width: min(64vw, 16rem); margin: 0 auto; }
-        }
-    </style>
 </head>
-<body>
+<body class="page-lost">
     <main class="lost">
-        <div>
-            <p class="lost-code">404</p>
-            <h1>这个页面走丢了</h1>
-            <p>你访问的地址不存在，或者已经被移动。可以回到首页，也可以去看看技术博客。</p>
-            <div class="actions">
-                <a class="button button-night" href="/">返回首页</a>
-                <a class="button button-night" href="https://xiaomaohuifaguang.github.io/blog/">技术博客</a>
+        <div class="wrap lost-grid">
+            <div class="lost-copy">
+                <p class="lost-code">404</p>
+                <h1>这个页面走丢了</h1>
+                <p class="section-note">你访问的地址不存在，或者已经被移动。可以回到首页，也可以去看看技术博客。</p>
+                <div class="actions">
+                    <a class="button button-night-primary" href="/">返回首页</a>
+                    <a class="button button-night" href="https://xiaomaohuifaguang.github.io/blog/">技术博客</a>
+                </div>
             </div>
-        </div>
-        <div class="lost-cat" aria-hidden="true">
-            <img src="/assets/cat-night.webp" width="846" height="1192" alt="">
-            <img src="/assets/cat-glow.webp" width="846" height="1192" alt="">
+            <div class="lost-stage" aria-hidden="true">
+                <div class="lost-cat">
+                    <span class="night-aura"></span>
+                    <img src="/assets/cat-night.webp" width="846" height="1192" alt="">
+                    <img class="lost-glow" src="/assets/cat-glow.webp" width="846" height="1192" alt="">
+                </div>
+            </div>
         </div>
     </main>
 </body>
